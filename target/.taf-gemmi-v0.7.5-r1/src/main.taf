@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/gemmi:0.7.5-r1>
+gemmi ::*ARGV*::

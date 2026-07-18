@@ -1,0 +1,51 @@
+[package]
+name = "gemmi"
+kind = "tool"
+version = "0.7.5"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/gemmi"
+
+[command]
+name = "taf-gemmi"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/gemmi:0.7.5-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["structural-biology", "crystallography", "format-conversion", "molecular-structure"]
+keywords = ["Gemmi", "PDB", "mmCIF", "CIF", "mmJSON", "MTZ", "CCP4", "MRC", "crystallography", "structural biology", "Python bindings"]
+description = "Gemmi 0.7.5 command-line program and Python API for macromolecular models, CIF data, crystallographic reflections, density maps, and symmetry operations."
+
+[upstream]
+name = "Gemmi"
+type = "github"
+repo = "project-gemmi/gemmi"
+homepage = "https://github.com/project-gemmi/gemmi"
+manual = "https://gemmi.readthedocs.io/en/stable/"
+release_url = "https://github.com/project-gemmi/gemmi/releases/tag/v0.7.5"
+downloads = "https://github.com/project-gemmi/gemmi/archive/refs/tags/v0.7.5.tar.gz"
+version = "0.7.5"
+commit = "f73148f53f779fa9d9e78b014667928243b5c2a8"
+license = "MPL-2.0 OR LGPL-3.0-only"
+description = "C++ library, command-line program, and Python bindings for structural biology and macromolecular crystallography."
+citation = "Wojdyr M. Gemmi: A library for structural biology. Journal of Open Source Software. 2022;7(73):4200."
+doi = "10.21105/joss.04200"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 180
+exist = ["gemmi", "python3"]
+test = ["/opt/gemmi/share/testdata/gemmi-smoke.sh identity", "/opt/gemmi/share/testdata/gemmi-smoke.sh model", "/opt/gemmi/share/testdata/gemmi-smoke.sh cif", "/opt/gemmi/share/testdata/gemmi-smoke.sh python"]
